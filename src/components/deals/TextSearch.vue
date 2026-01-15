@@ -59,5 +59,9 @@ const clearSearch = () => {
   border: none;
   cursor: pointer;
   color: #999;
+  font-size: 12px;
+}
+.clear-btn:hover {
+  color: #333;
 }
 </style>
