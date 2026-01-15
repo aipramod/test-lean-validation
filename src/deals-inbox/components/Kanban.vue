@@ -51,7 +51,7 @@
 
 <script lang="ts" setup>
 import { Currency, formatNumberWithAbbreviation } from "@canopy/core";
-import { useI18n } from "@dzangolab/vue3-i18n";
+import { useI18n } from "@prefabs.tech/vue3-i18n";
 import { storeToRefs } from "pinia";
 import { Container, Draggable } from "vue3-smooth-dnd";
 
@@ -145,7 +145,7 @@ const onCardDrop = (stageId: number, dropResult: CardDropResult) => {
   gap: var(--spacing-xl);
   height: 80vh;
   overflow-x: auto;
-  width: 97vw;
+  width: 90vw;
 }
 
 .kanban-column {
@@ -153,8 +153,8 @@ const onCardDrop = (stageId: number, dropResult: CardDropResult) => {
   border-radius: var(--border-radius-md);
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   height: 100%;
-  width: 40rem;
 }
 
 .kanban-column .pipelineStage-header {
@@ -184,5 +184,11 @@ const onCardDrop = (stageId: number, dropResult: CardDropResult) => {
   overflow-y: auto;
   padding: var(--spacing-lg);
   width: 25rem;
+}
+
+@media screen and (min-width: 768px) {
+  .kanban-container {
+    width: 97vw;
+  }
 }
 </style>
