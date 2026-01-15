@@ -5,6 +5,7 @@
         <h1>{{ $t("deals.dealsInbox.title") }}</h1>
         <span class="stats text-base-500">{{ formattedTotalRent }}</span>
       </div>
+      <Filters />
       <Switcher
         :selected="dealsView"
         :selections="[
@@ -26,19 +27,19 @@
 <script lang="ts" setup>
 import { Currency, formatNumberWithAbbreviation } from "@canopy/core";
 import { Switcher } from "@canopy/ui";
-import { useI18n } from "@dzangolab/vue3-i18n";
+import { useI18n } from "@prefabs.tech/vue3-i18n";
 import { storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 
 import { useCurrencyStore } from "@/stores/currency";
 import { displayLocalUnits } from "@/utils/local-units";
 import { getCurrencyConvertedValue } from "@/utils/metrics";
-
-import { DealsView } from "../types";
-import Kanban from "./Kanban.vue";
-import TwoColumn from "./TwoColumn.vue";
-import { mockDealsInboxStats } from "../api/mock";
-import { useDealsStore } from "../store/index";
+import { mockDealsInboxStats } from "@/views/deals-inbox/api/mock";
+import Filters from "@/views/deals-inbox/components/Filters.vue";
+import Kanban from "@/views/deals-inbox/components/Kanban.vue";
+import TwoColumn from "@/views/deals-inbox/components/TwoColumn.vue";
+import { useDealsStore } from "@/views/deals-inbox/store/index";
+import { DealsView } from "@/views/deals-inbox/types";
 
 const dealsStore = useDealsStore();
 const currencyStore = useCurrencyStore();
@@ -82,10 +83,9 @@ const formattedTotalRent = computed(() => {
 }
 
 .header {
-  align-items: center;
   display: flex;
+  flex-direction: column;
   gap: var(--spacing-md);
-  justify-content: space-between;
 }
 
 .title {
@@ -93,6 +93,7 @@ const formattedTotalRent = computed(() => {
   color: var(--color-blue-500);
   display: flex;
   gap: var(--spacing-md);
+  text-wrap: nowrap;
 }
 
 .stats {
@@ -104,5 +105,13 @@ const formattedTotalRent = computed(() => {
 
 :deep(.switcher) {
   min-width: 6rem;
+}
+
+@media screen and (min-width: 768px) {
+  .header {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
 </style>
