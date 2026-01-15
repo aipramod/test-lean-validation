@@ -45,7 +45,10 @@ const ownerOptions = [
 
 const hasFilters = computed(() => search.value || statuses.value.length || owners.value.length)
 
-const onSearch = (q) => { search.value = q; emitFilters() }
+const onSearch = (q) => {
+  search.value = q
+  emitFilters()
+}
 
 const clearAll = () => {
   search.value = ''
