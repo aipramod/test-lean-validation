@@ -3,7 +3,7 @@ import {
   formatNumberWithAbbreviation,
   DASH_UNICODE,
 } from "@canopy/core";
-import { useI18n } from "@dzangolab/vue3-i18n";
+import { useI18n } from "@prefabs.tech/vue3-i18n";
 import { defineStore, storeToRefs } from "pinia";
 import { computed } from "vue";
 

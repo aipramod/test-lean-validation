@@ -39,3 +39,8 @@ export type DealsInboxStats = {
   pipelines: PipelineStageStats[];
   totalRent: number;
 };
+
+export type Option = {
+  id: string;
+  name: string;
+};
