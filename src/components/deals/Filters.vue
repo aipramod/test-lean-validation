@@ -63,7 +63,33 @@ const emitFilters = () => {
 </script>
 
 <style scoped>
-.filters { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
-.clear-all { padding: 8px 12px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; }
-.clear-all.active { background: #007bff; color: white; border-color: #007bff; }
+/* Mobile first */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .filters {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.clear-all {
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.clear-all.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
 </style>
