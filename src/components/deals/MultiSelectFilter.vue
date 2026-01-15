@@ -31,7 +31,9 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'change'])
 const isOpen = ref(false)
 
-const toggleDropdown = () => { isOpen.value = !isOpen.value }
+const toggleDropdown = () => {
+  isOpen.value = !isOpen.value
+}
 
 const onToggle = (value) => {
   const newValue = props.modelValue.includes(value)
