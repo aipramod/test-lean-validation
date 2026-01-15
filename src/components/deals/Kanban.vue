@@ -42,10 +42,19 @@ const getDealsForStage = (stageId) => {
 </script>
 
 <style scoped>
+/* Mobile first */
 .kanban-board {
   display: flex;
   gap: 16px;
   overflow-x: auto;
+  width: 90vw;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .kanban-board {
+    width: 97vw;
+  }
 }
 .kanban-column {
   min-width: 280px;
